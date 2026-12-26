@@ -153,6 +153,35 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* III. Brigade: numbers + code */
 .proof-head { display: grid; gap: 2.5rem; align-items: end; }
 .proof-head > div { min-width: 0; }
+@media (min-width: 900px) { .proof-head { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.player { margin: 0; padding: 1.25rem; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(160deg, var(--bg-card), var(--bg-raise)); }
+.player figcaption { font: 400 var(--fs-xs)/1.5 var(--mono); letter-spacing: .06em; color: var(--ink-faint); }
+.player figcaption b { display: block; margin-bottom: .2rem; font: 400 1.5rem/1.2 var(--serif); letter-spacing: 0; color: var(--ink); }
+.player audio { width: 100%; margin-top: 1rem; }
+.player-ui { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .9rem 1rem; margin-top: 1.1rem; }
+.player-ui[hidden] { display: none; }
+.player-btn { width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--gold); color: var(--bg); transition: background .2s, box-shadow .2s; }
+.player-btn:hover { background: var(--gold-bright); }
+.player.playing .player-btn { box-shadow: 0 0 0 6px var(--glow); }
+.player-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.player-btn .i-pause, .player.playing .i-play { display: none; }
+.player.playing .i-pause { display: block; }
+.wave { position: relative; height: 72px; border-radius: 6px; }
+.wave:focus-within { outline: 2px solid var(--gold); outline-offset: 4px; }
+.wave-bars { display: flex; align-items: center; gap: 2px; height: 100%; }
+.wave-bars i { flex: 1; min-width: 0; height: calc(var(--h) * 100%); border-radius: 2px; background: rgba(216,180,110,.28); }
+.wave-bars i.on { background: var(--gold); }
+.wave-bars i.now { background: var(--gold-bright); box-shadow: 0 0 10px var(--gold); }
+.wave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.player-time { font: 400 var(--fs-xs)/1 var(--mono); color: var(--ink-dim); text-align: center; font-variant-numeric: tabular-nums; }
+.vu { display: flex; gap: 3px; height: 8px; }
+.vu i { flex: 1; border-radius: 1px; background: var(--gold); opacity: .13; }
+.vu i:nth-child(n+19) { background: var(--gold-bright); }
+.vu i:nth-child(n+23) { background: #c4582f; }
+.vu i.on { opacity: 1; }
+.player details { margin-top: 1rem; font-size: var(--fs-sm); color: var(--ink-dim); }
+.player summary { cursor: pointer; color: var(--gold); }
+.player details p { margin: .6rem 0 0; }
 .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); margin: 0; }
 .numbers div { background: var(--bg); padding: 2rem 1.5rem; }
 .numbers dd { margin: 0; font: 300 clamp(3rem, 2rem + 3vw, 4.5rem)/1 var(--serif); color: var(--gold-bright); font-variant-numeric: lining-nums tabular-nums; }
@@ -318,6 +347,21 @@ footer .stars { font-size: .7rem; }
           <h2 class="title" id="preuves-title">Terrain et entraînement, <em>en chiffres</em></h2>
           <p class="lede">Ces chiffres viennent de mon entraînement, de ma prospection et de la télévente. Mes premières ventes réelles sont des box fibre vendues au téléphone. En closing pour un infopreneur, je n'ai pas encore signé de vente, et je ne vais pas prétendre le contraire.</p>
         </div>
+        <figure class="player" id="player">
+          <figcaption><b>Le cadrage, en 28 secondes</b>Role-play · 2 déc. 2026 · réponses du prospect coupées</figcaption>
+          <audio controls preload="metadata" src="audio/rp-cadrage.m4a"></audio>
+          <div class="player-ui" hidden>
+            <button class="player-btn" type="button" aria-label="Écouter l'extrait">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+            <div class="wave"><div class="wave-bars" aria-hidden="true"></div>
+              <input type="range" min="0" max="27.7" step="0.1" value="0" aria-label="Position dans l'extrait"></div>
+            <span class="player-time">0:00</span>
+            <div class="vu" aria-hidden="true"></div>
+          </div>
+          <details><summary>Lire la transcription</summary>
+            <p>« Super. Pour l'appel, ça va être très simple. Je vais t'expliquer comment ça va se passer, en deux étapes. Dans un premier temps, je vais apprendre à te connaître, en savoir plus sur tes motivations, tes objectifs. Et si tu corresponds à ce qu'on recherche, je te présenterai notre accompagnement, et sinon, je te le dirai en toute transparence. […] J'évoquais le fait d'être transparent avec toi. J'en attends de même de ta part dans tes réponses. […] L'objectif de l'appel, c'est vraiment que tu prennes une décision, que tu me dises soit oui, soit non. »</p></details>
+        </figure>
       </div>
       <dl class="numbers" style="margin-top:3rem">
         <div class="dl-reset"><dt>Role-plays filmés sur Zoom<small>40 enregistrements · depuis le 6 oct. 2026</small></dt><dd>10 h</dd></div>
@@ -418,6 +462,49 @@ document.getElementById('copy').addEventListener('click', e => {
     .then(() => { e.target.textContent = 'Copié'; })
     .catch(() => { const r = document.createRange(); r.selectNodeContents(outText); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = 'Texte sélectionné'; });
 });
+
+// Lecteur audio : niveaux mesurés sur l'extrait (une lettre par 50 ms, a = silence, z = fort)
+const LEVELS = 'emqiwwtuvrlwvvpvxppwwpklvtlvvtqrrknmfaklrrluqqngqrhcrumjtvtogaaahdrrrrnksuptvplvwvnhcaprptqissssjtutlvumiqoqjfrtuvsjhcafpkhtqvoglronthivrtoissvqirrjnsnqpmmqgfsvqoicaaaaaaaaaaeqwwxwwplrpjsrxwnhtuqhqqutktupkibaaaaaaaaaacbunlvuuuomwuuptvmokstprsttolkprtttrqqjhgsoljswuvsjitnkjsslemvsqojicaaaaaaaaasxvnvytpqyywsplgaapxwxxwwussrqqqqqpqrprwrvnsuohwtnvtjosnfrtttqgrwuunorpppofqspltsuttsqtlttnpvtlfbaaaaamttmsroprrpmktoisqsrgsvpkeaaaaaaaaadosomtoegoovvwwnvwvmiqrpttrsrirttssrrrrmcbaaaaagpjlwuvuvsvwsolrrtvtrlgpvumikpmhapunltvtmtursvwvvtkipxxwutqkovvrsrofmrsleaa';
+const player = document.getElementById('player');
+const audio = player.querySelector('audio');
+const playBtn = player.querySelector('.player-btn');
+const seek = player.querySelector('.wave input');
+const time = player.querySelector('.player-time');
+const levels = [...LEVELS].map(c => (c.charCodeAt(0) - 97) / 25);
+const addBars = (el, n) => Array.from({ length: n }, () => el.appendChild(document.createElement('i')));
+const bars = addBars(player.querySelector('.wave-bars'), 56);
+const leds = addBars(player.querySelector('.vu'), 24);
+bars.forEach((bar, i) => {
+  const part = levels.slice(Math.floor(i * levels.length / bars.length), Math.floor((i + 1) * levels.length / bars.length));
+  const mean = part.reduce((a, b) => a + b, 0) / part.length;
+  bar.style.setProperty('--h', Math.max(.05, mean ** 1.8 * 1.5).toFixed(2));
+});
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+let shown = 0;
+function draw() {
+  const t = audio.currentTime;
+  const head = Math.floor(t / (audio.duration || 27.7) * bars.length);
+  bars.forEach((bar, i) => { bar.classList.toggle('on', i < head); bar.classList.toggle('now', i === head && !audio.paused); });
+  const level = audio.paused ? 0 : levels[Math.floor(t * 20)] ?? 0;
+  shown = audio.paused ? 0 : Math.max(level, shown - .04);
+  leds.forEach((led, i) => led.classList.toggle('on', i < shown * leds.length));
+  time.textContent = clock(t);
+  seek.value = t;
+  seek.setAttribute('aria-valuetext', `${Math.floor(t)} secondes`);
+  if (!audio.paused) requestAnimationFrame(draw);
+}
+function sync() {
+  player.classList.toggle('playing', !audio.paused);
+  playBtn.setAttribute('aria-label', audio.paused ? "Écouter l'extrait" : "Mettre l'extrait en pause");
+  draw();
+}
+['play', 'pause', 'ended'].forEach(name => audio.addEventListener(name, sync));
+audio.addEventListener('seeked', () => { if (audio.paused) draw(); });
+playBtn.addEventListener('click', () => { audio.paused ? audio.play().catch(() => { audio.controls = true; }) : audio.pause(); });
+seek.addEventListener('input', () => { audio.currentTime = Number(seek.value); });
+audio.controls = false;
+player.querySelector('.player-ui').hidden = false;
+draw();
 </script>
 </body>
 </html>
