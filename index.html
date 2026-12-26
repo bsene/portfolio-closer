@@ -154,7 +154,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .proof-head { display: grid; gap: 2.5rem; align-items: end; }
 .proof-head > div { min-width: 0; }
 @media (min-width: 900px) { .proof-head { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-.player { margin: 0; padding: 1.25rem; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(160deg, var(--bg-card), var(--bg-raise)); }
+.clips { min-width: 0; }
+.clips-track { display: flex; align-items: flex-start; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.clips-track::-webkit-scrollbar { display: none; }
+.clips-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1rem; font: 400 var(--fs-xs)/1 var(--mono); color: var(--ink-dim); }
+.clips-nav[hidden] { display: none; }
+.clips-nav button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--gold); font: inherit; font-size: 1rem; cursor: pointer; }
+.clips-nav button:hover:not(:disabled) { background: var(--glow); }
+.clips-nav button:disabled { opacity: .35; cursor: default; }
+.player { flex: 0 0 100%; scroll-snap-align: start; margin: 0; padding: 1.25rem; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(160deg, var(--bg-card), var(--bg-raise)); }
 .player figcaption { font: 400 var(--fs-xs)/1.5 var(--mono); letter-spacing: .06em; color: var(--ink-faint); }
 .player figcaption b { display: block; margin-bottom: .2rem; font: 400 1.5rem/1.2 var(--serif); letter-spacing: 0; color: var(--ink); }
 .player audio { width: 100%; margin-top: 1rem; }
@@ -347,21 +355,60 @@ footer .stars { font-size: .7rem; }
           <h2 class="title" id="preuves-title">Terrain et entraînement, <em>en chiffres</em></h2>
           <p class="lede">Ces chiffres viennent de mon entraînement, de ma prospection et de la télévente. Mes premières ventes réelles sont des box fibre vendues au téléphone. En closing pour un infopreneur, je n'ai pas encore signé de vente, et je ne vais pas prétendre le contraire.</p>
         </div>
-        <figure class="player" id="player">
-          <figcaption><b>Le cadrage, en 28 secondes</b>Role-play · 2 déc. 2026 · réponses du prospect coupées</figcaption>
-          <audio controls preload="metadata" src="audio/rp-cadrage.m4a"></audio>
-          <div class="player-ui" hidden>
-            <button class="player-btn" type="button" aria-label="Écouter l'extrait">
-              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-            <div class="wave"><div class="wave-bars" aria-hidden="true"></div>
-              <input type="range" min="0" max="27.7" step="0.1" value="0" aria-label="Position dans l'extrait"></div>
-            <span class="player-time">0:00</span>
-            <div class="vu" aria-hidden="true"></div>
+        <div class="clips" id="clips" role="group" aria-label="Extraits audio de role-plays">
+          <div class="clips-track">
+            <figure class="player" data-levels="emqiwwtuvrlwvvpvxppwwpklvtlvvtqrrknmfaklrrluqqngqrhcrumjtvtogaaahdrrrrnksuptvplvwvnhcaprptqissssjtutlvumiqoqjfrtuvsjhcafpkhtqvoglronthivrtoissvqirrjnsnqpmmqgfsvqoicaaaaaaaaaaeqwwxwwplrpjsrxwnhtuqhqqutktupkibaaaaaaaaaacbunlvuuuomwuuptvmokstprsttolkprtttrqqjhgsoljswuvsjitnkjsslemvsqojicaaaaaaaaasxvnvytpqyywsplgaapxwxxwwussrqqqqqpqrprwrvnsuohwtnvtjosnfrtttqgrwuunorpppofqspltsuttsqtlttnpvtlfbaaaaamttmsroprrpmktoisqsrgsvpkeaaaaaaaaadosomtoegoovvwwnvwvmiqrpttrsrirttssrrrrmcbaaaaagpjlwuvuvsvwsolrrtvtrlgpvumikpmhapunltvtmtursvwvvtkipxxwutqkovvrsrofmrsleaa">
+              <figcaption><b>Poser le cadre</b>Role-play · 2 déc. 2026 · réponses du prospect coupées</figcaption>
+              <audio controls preload="metadata" src="audio/rp-cadrage.m4a"></audio>
+              <div class="player-ui" hidden>
+                <button class="player-btn" type="button">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+                <div class="wave"><div class="wave-bars" aria-hidden="true"></div>
+                  <input type="range" min="0" max="27.7" step="0.1" value="0" aria-label="Position dans l'extrait"></div>
+                <span class="player-time">0:00</span>
+                <div class="vu" aria-hidden="true"></div>
+              </div>
+              <details><summary>Lire la transcription</summary>
+                <p>« Super. Pour l'appel, ça va être très simple. Je vais t'expliquer comment ça va se passer, en deux étapes. Dans un premier temps, je vais apprendre à te connaître, en savoir plus sur tes motivations, tes objectifs. Et si tu corresponds à ce qu'on recherche, je te présenterai notre accompagnement, et sinon, je te le dirai en toute transparence. […] J'évoquais le fait d'être transparent avec toi. J'en attends de même de ta part dans tes réponses. […] L'objectif de l'appel, c'est vraiment que tu prennes une décision, que tu me dises soit oui, soit non. »</p></details>
+            </figure>
+            <figure class="player" data-levels="cjvvnhglvwvvwustsrrqhktvwxwwvnptuuuwuussroecosqronngaaallllnmjdaaacerxrrvmjjwqutsuoirlpsqtwsttsqosolmsvtisxvkursiusnlqlihvvwvpgaaaaaaaaaamrqrrqpnnptpgwvpsuttqrvsutkcaafspuutspsrtskruqtmiphghesrrostrlqghbvsnolsplwxwqhcaaacdddaaaasttqejmlvukswukfcrwutssmktrokjpkuujjxwuwmhggfhstrlivtttutsnosrsssqqqpnnnmbdnidqsqrqrqpooonnklsnmlkhhetlittnixuppuwuroihdorsrpmecsmopjtoiqgqsicfrpefrqmwtldaaaaaaaaacuvuvtnwxqowvvuuupftmgvojixxxulghhntvtmqipuurjhwumhaswnltwmkwvusttifrsuttsrpoplaaaaaaaaaagspstrhqvqpuukfmebbcfsrhellaaaaaaaaaaopcuvnfaftmgrlsyxwwtpjvskiwwtnhatsstrqnrrqqpnnoqncaorgarohpqrqmosnkhcaaaaaaaaa">
+              <figcaption><b>Reformuler, puis questionner</b>Role-play · 25 déc. 2026 · réponses du prospect coupées</figcaption>
+              <audio controls preload="metadata" src="audio/rp-decouverte.m4a"></audio>
+              <div class="player-ui" hidden>
+                <button class="player-btn" type="button">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+                <div class="wave"><div class="wave-bars" aria-hidden="true"></div>
+                  <input type="range" min="0" max="29.8" step="0.1" value="0" aria-label="Position dans l'extrait"></div>
+                <span class="player-time">0:00</span>
+                <div class="vu" aria-hidden="true"></div>
+              </div>
+              <details><summary>Lire la transcription</summary>
+                <p>« Ça fait un an et demi que tu as des problématiques, notamment de santé, par rapport à ton travail. […] Notamment tes arrêts maladie à répétition, liés à des problèmes de dos, qui t'impactent, comme je disais tout à l'heure, financièrement, et côté familial aussi : ça t'empêche de profiter de ton temps. […] Qu'est-ce que tu as pu mettre en place concrètement, depuis un an et demi, pour pallier cette situation ? […] Qu'est-ce qui t'a empêché, justement, de mettre quelque chose en place ? »</p></details>
+            </figure>
+            <figure class="player" data-levels="aouwwvqvvvmkpwwwvvuutsoqrjaosmtvsqtttqwwutrlkouofnnharsqpirttqkganppnmopsvwvtovvtsllpcsvvrlmsrrsqpmgaaaaaaaaaaaaaadkhqssoptruutuosssupltsrqplblrrpmqqpnnmmkeaaaaaaaruuquummvvtjsnmkpmjltwtlovrsrirsqutsuwunkapsrgaaaaaaaaoutvwwxwwvpkihfkopqvvvurttljrkkqjbnqrqvvutqorsnnpvvsjeaaaaaaaaaalstrjcmstspuvpnttnptsssssrmiavwsuusklqmprqpttsrumppitsqruujcaaaaaaaafrqiotvwvqhqujmvsovoefvusuvtpnnfdqqsrgamfaqsrwofsourruvtlhrrsqopqkijooeaaaaaaaaaaaouvvlislkuwuskrslsumiuuutkjostssssqpjaaaaaaaaaamtstvusolittsigqikpohstsvvutrpoolhjfuxsiqtqladaaavvwsqrnrqvtsjsneanhamrrtqmilaaaaaaaaaaaaaaaaaaagkuvurrqrjaa">
+              <figcaption><b>Ne rien promettre de faux</b>Role-play · 13 déc. 2026 · extrait sans coupe</figcaption>
+              <audio controls preload="metadata" src="audio/rp-transparence.m4a"></audio>
+              <div class="player-ui" hidden>
+                <button class="player-btn" type="button">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+                <div class="wave"><div class="wave-bars" aria-hidden="true"></div>
+                  <input type="range" min="0" max="29.4" step="0.1" value="0" aria-label="Position dans l'extrait"></div>
+                <span class="player-time">0:00</span>
+                <div class="vu" aria-hidden="true"></div>
+              </div>
+              <details><summary>Lire la transcription</summary>
+                <p>« Après, en termes de revenus, moi, je vais être transparent avec toi. Nous, on ne garantit pas de générer des revenus en tant de temps, parce que ça, ça dépend d'Allah, tu vois. Maintenant, la seule chose qu'on garantit, c'est qu'au bout des trois mois que va durer l'accompagnement, tu auras toutes les cartes en main, justement, pour pouvoir générer ces revenus. Tu auras toutes les compétences, le mindset, etc. Tu auras tous les outils, en fait, pour te lancer sereinement. »</p></details>
+            </figure>
           </div>
-          <details><summary>Lire la transcription</summary>
-            <p>« Super. Pour l'appel, ça va être très simple. Je vais t'expliquer comment ça va se passer, en deux étapes. Dans un premier temps, je vais apprendre à te connaître, en savoir plus sur tes motivations, tes objectifs. Et si tu corresponds à ce qu'on recherche, je te présenterai notre accompagnement, et sinon, je te le dirai en toute transparence. […] J'évoquais le fait d'être transparent avec toi. J'en attends de même de ta part dans tes réponses. […] L'objectif de l'appel, c'est vraiment que tu prennes une décision, que tu me dises soit oui, soit non. »</p></details>
-        </figure>
+          <div class="clips-nav" hidden>
+            <button type="button" aria-label="Extrait précédent">←</button>
+            <span role="status">1 / 3</span>
+            <button type="button" aria-label="Extrait suivant">→</button>
+          </div>
+        </div>
       </div>
       <dl class="numbers" style="margin-top:3rem">
         <div class="dl-reset"><dt>Role-plays filmés sur Zoom<small>40 enregistrements · depuis le 6 oct. 2026</small></dt><dd>10 h</dd></div>
@@ -463,48 +510,70 @@ document.getElementById('copy').addEventListener('click', e => {
     .catch(() => { const r = document.createRange(); r.selectNodeContents(outText); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = 'Texte sélectionné'; });
 });
 
-// Lecteur audio : niveaux mesurés sur l'extrait (une lettre par 50 ms, a = silence, z = fort)
-const LEVELS = 'emqiwwtuvrlwvvpvxppwwpklvtlvvtqrrknmfaklrrluqqngqrhcrumjtvtogaaahdrrrrnksuptvplvwvnhcaprptqissssjtutlvumiqoqjfrtuvsjhcafpkhtqvoglronthivrtoissvqirrjnsnqpmmqgfsvqoicaaaaaaaaaaeqwwxwwplrpjsrxwnhtuqhqqutktupkibaaaaaaaaaacbunlvuuuomwuuptvmokstprsttolkprtttrqqjhgsoljswuvsjitnkjsslemvsqojicaaaaaaaaasxvnvytpqyywsplgaapxwxxwwussrqqqqqpqrprwrvnsuohwtnvtjosnfrtttqgrwuunorpppofqspltsuttsqtlttnpvtlfbaaaaamttmsroprrpmktoisqsrgsvpkeaaaaaaaaadosomtoegoovvwwnvwvmiqrpttrsrirttssrrrrmcbaaaaagpjlwuvuvsvwsolrrtvtrlgpvumikpmhapunltvtmtursvwvvtkipxxwutqkovvrsrofmrsleaa';
-const player = document.getElementById('player');
-const audio = player.querySelector('audio');
-const playBtn = player.querySelector('.player-btn');
-const seek = player.querySelector('.wave input');
-const time = player.querySelector('.player-time');
-const levels = [...LEVELS].map(c => (c.charCodeAt(0) - 97) / 25);
+// Extraits audio : data-levels = niveaux mesurés (une lettre par 50 ms, a = silence, z = fort)
 const addBars = (el, n) => Array.from({ length: n }, () => el.appendChild(document.createElement('i')));
-const bars = addBars(player.querySelector('.wave-bars'), 56);
-const leds = addBars(player.querySelector('.vu'), 24);
-bars.forEach((bar, i) => {
-  const part = levels.slice(Math.floor(i * levels.length / bars.length), Math.floor((i + 1) * levels.length / bars.length));
-  const mean = part.reduce((a, b) => a + b, 0) / part.length;
-  bar.style.setProperty('--h', Math.max(.05, mean ** 1.8 * 1.5).toFixed(2));
-});
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-let shown = 0;
-function draw() {
-  const t = audio.currentTime;
-  const head = Math.floor(t / (audio.duration || 27.7) * bars.length);
-  bars.forEach((bar, i) => { bar.classList.toggle('on', i < head); bar.classList.toggle('now', i === head && !audio.paused); });
-  const level = audio.paused ? 0 : levels[Math.floor(t * 20)] ?? 0;
-  shown = audio.paused ? 0 : Math.max(level, shown - .04);
-  leds.forEach((led, i) => led.classList.toggle('on', i < shown * leds.length));
-  time.textContent = clock(t);
-  seek.value = t;
-  seek.setAttribute('aria-valuetext', `${Math.floor(t)} secondes`);
-  if (!audio.paused) requestAnimationFrame(draw);
+const players = [...document.querySelectorAll('.player')];
+players.forEach(player => {
+  const audio = player.querySelector('audio');
+  const playBtn = player.querySelector('.player-btn');
+  const seek = player.querySelector('.wave input');
+  const time = player.querySelector('.player-time');
+  const title = player.querySelector('figcaption b').textContent;
+  const levels = [...player.dataset.levels].map(c => (c.charCodeAt(0) - 97) / 25);
+  const bars = addBars(player.querySelector('.wave-bars'), 56);
+  const leds = addBars(player.querySelector('.vu'), 24);
+  bars.forEach((bar, i) => {
+    const part = levels.slice(Math.floor(i * levels.length / bars.length), Math.floor((i + 1) * levels.length / bars.length));
+    const mean = part.reduce((a, b) => a + b, 0) / part.length;
+    bar.style.setProperty('--h', Math.min(1, Math.max(.05, mean ** 1.8 * 1.5)).toFixed(2));
+  });
+  let shown = 0;
+  function draw() {
+    const t = audio.currentTime;
+    const head = Math.floor(t / (audio.duration || Number(seek.max)) * bars.length);
+    bars.forEach((bar, i) => { bar.classList.toggle('on', i < head); bar.classList.toggle('now', i === head && !audio.paused); });
+    shown = audio.paused ? 0 : Math.max(levels[Math.floor(t * 20)] ?? 0, shown - .04);
+    leds.forEach((led, i) => led.classList.toggle('on', i < shown * leds.length));
+    time.textContent = clock(t);
+    seek.value = t;
+    seek.setAttribute('aria-valuetext', `${Math.floor(t)} secondes`);
+    if (!audio.paused) requestAnimationFrame(draw);
+  }
+  function sync() {
+    player.classList.toggle('playing', !audio.paused);
+    playBtn.setAttribute('aria-label', `${audio.paused ? 'Écouter' : 'Mettre en pause'} : ${title}`);
+    draw();
+  }
+  ['play', 'pause', 'ended'].forEach(name => audio.addEventListener(name, sync));
+  audio.addEventListener('play', () => players.forEach(p => { if (p !== player) p.querySelector('audio').pause(); }));
+  audio.addEventListener('seeked', () => { if (audio.paused) draw(); });
+  playBtn.addEventListener('click', () => { audio.paused ? audio.play().catch(() => { audio.controls = true; }) : audio.pause(); });
+  seek.addEventListener('input', () => { audio.currentTime = Number(seek.value); });
+  audio.controls = false;
+  player.querySelector('.player-ui').hidden = false;
+  sync();
+});
+
+const track = document.querySelector('.clips-track');
+const nav = document.querySelector('.clips-nav');
+const [prev, next] = nav.querySelectorAll('button');
+const slideAt = () => Math.round(track.scrollLeft / (players[1].offsetLeft - players[0].offsetLeft));
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function showSlide() {
+  const i = slideAt();
+  const label = `${i + 1} / ${players.length}`;
+  if (nav.querySelector('span').textContent !== label) nav.querySelector('span').textContent = label;
+  prev.disabled = i === 0;
+  next.disabled = i === players.length - 1;
+  players.forEach((p, j) => { if (j !== i) p.querySelector('audio').pause(); });
 }
-function sync() {
-  player.classList.toggle('playing', !audio.paused);
-  playBtn.setAttribute('aria-label', audio.paused ? "Écouter l'extrait" : "Mettre l'extrait en pause");
-  draw();
-}
-['play', 'pause', 'ended'].forEach(name => audio.addEventListener(name, sync));
-audio.addEventListener('seeked', () => { if (audio.paused) draw(); });
-playBtn.addEventListener('click', () => { audio.paused ? audio.play().catch(() => { audio.controls = true; }) : audio.pause(); });
-seek.addEventListener('input', () => { audio.currentTime = Number(seek.value); });
-audio.controls = false;
-player.querySelector('.player-ui').hidden = false;
-draw();
+const goTo = i => track.scrollTo({ left: players[i].offsetLeft - players[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+prev.addEventListener('click', () => goTo(Math.max(0, slideAt() - 1)));
+next.addEventListener('click', () => goTo(Math.min(players.length - 1, slideAt() + 1)));
+track.addEventListener('scroll', showSlide, { passive: true });
+nav.hidden = false;
+showSlide();
 </script>
 </body>
 </html>
